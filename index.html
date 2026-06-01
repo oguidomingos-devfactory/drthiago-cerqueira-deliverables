@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Thiago Cerqueira — Super-Onboarding Pulso</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy:    #003366;
+            --navy2:   #012850;
+            --navy3:   #04192e;
+            --gold:    #C9A85C;
+            --gold2:   #E8C77A;
+            --gold3:   #a07830;
+            --white:   #FFFFFF;
+            --cream:   #F8F5EE;
+            --slate:   #4A6580;
+            --text:    #1A2535;
+            --muted:   #6B7E93;
+            --border:  rgba(201,168,92,0.25);
+            --green:   #25D366;
+            --red:     #E05252;
+            --tag-bg:  rgba(0,51,102,0.06);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* ───── TYPOGRAPHY ───── */
+        h1,h2,h3,h4 { font-family: 'DM Serif Display', serif; font-weight: 400; line-height: 1.2; }
+        h1 { font-size: clamp(2rem,5vw,3.2rem); }
+        h2 { font-size: clamp(1.6rem,3.5vw,2.4rem); }
+        h3 { font-size: clamp(1.1rem,2.5vw,1.45rem); }
+        h4 { font-size: 1rem; font-family: 'DM Sans', sans-serif; font-weight: 700; }
+
+        .container { max-width: 1060px; margin: 0 auto; padding: 0 clamp(1rem,4vw,2rem); }
+
+        /* ───── TOP HEADER ───── */
+        .top-bar {
+            background: var(--navy3);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.6rem 2rem;
+            text-align: center;
+        }
+        .top-bar strong { color: var(--gold); }
+
+        /* ───── HERO ───── */
+        .hero {
+            background: linear-gradient(145deg, var(--navy3) 0%, var(--navy) 45%, #0a3d72 100%);
+            padding: clamp(4rem,10vh,7rem) 0 clamp(3rem,7vh,5rem);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 60% at 80% 20%, rgba(201,168,92,0.1) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 10% 90%, rgba(201,168,92,0.06) 0%, transparent 60%);
+        }
+        .hero-inner {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: clamp(2rem,5vw,4rem);
+            align-items: start;
+        }
+        @media (max-width:700px) { .hero-inner { grid-template-columns: 1fr; } .hero-card { display: none; } }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(201,168,92,0.12);
+            border: 1px solid rgba(201,168,92,0.3);
+            color: var(--gold2);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 1.4rem;
+        }
+        .hero-eyebrow::before { content: '●'; color: var(--gold); font-size: 0.5rem; }
+
+        .hero h1 { color: var(--white); margin-bottom: 0.5rem; }
+        .hero h1 em { font-style: italic; color: var(--gold); }
+
+        .hero-meta {
+            color: rgba(255,255,255,0.55);
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .hero-meta span { display: flex; align-items: center; gap: 0.35rem; }
+        .hero-meta span::before { content: '—'; color: var(--gold3); }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .hero-tag {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.13);
+            color: rgba(255,255,255,0.75);
+            padding: 0.3rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .hero-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(201,168,92,0.2);
+            border-radius: 20px;
+            padding: 2rem 1.6rem;
+            min-width: 240px;
+            backdrop-filter: blur(8px);
+        }
+        .hero-card-title {
+            color: var(--gold);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.4rem;
+        }
+        .hero-card-item {
+            margin-bottom: 1.1rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .hero-card-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .hero-card-label { color: rgba(255,255,255,0.4); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.25rem; }
+        .hero-card-value { color: var(--white); font-weight: 600; font-size: 0.9rem; }
+        .hero-card-value.gold { color: var(--gold2); }
+        .hero-card-value.green { color: #4ade80; }
+
+        /* ───── STAT BAR ───── */
+        .stat-bar {
+            background: var(--white);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            padding: 1.8rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .stat-item { text-align: center; }
+        .stat-num { font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: var(--navy); line-height: 1; }
+        .stat-num sup { font-size: 1rem; vertical-align: super; }
+        .stat-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-top: 0.25rem; }
+        .stat-div { width: 1px; height: 48px; background: rgba(0,0,0,0.08); }
+        @media (max-width:600px) { .stat-div { display: none; } }
+
+        /* ───── SECTION WRAPPER ───── */
+        .section {
+            padding: clamp(3.5rem,7vh,5.5rem) 0;
+        }
+        .section.alt { background: var(--white); }
+        .section.dark {
+            background: linear-gradient(145deg, var(--navy3), var(--navy2));
+            color: var(--white);
+        }
+
+        .sec-eyebrow {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold3);
+            margin-bottom: 0.5rem;
+        }
+        .section.dark .sec-eyebrow { color: var(--gold2); }
+
+        .sec-title { margin-bottom: 0.6rem; color: var(--navy); }
+        .section.dark .sec-title { color: var(--white); }
+        .sec-sub { color: var(--muted); max-width: 540px; margin-bottom: 2.5rem; font-size: 0.95rem; }
+        .section.dark .sec-sub { color: rgba(255,255,255,0.55); }
+
+        /* ───── CARDS ───── */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+
+        .card {
+            background: var(--cream);
+            border: 1px solid rgba(0,0,0,0.07);
+            border-radius: 14px;
+            padding: 1.6rem;
+            transition: all 0.25s;
+        }
+        .card:hover { border-color: var(--gold3); box-shadow: 0 8px 28px rgba(0,0,0,0.07); transform: translateY(-3px); }
+        .section.alt .card { background: var(--cream); }
+
+        .card-ico { font-size: 1.8rem; margin-bottom: 0.9rem; }
+        .card h4 { color: var(--navy); margin-bottom: 0.4rem; }
+        .card p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+
+        .card-dark {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(201,168,92,0.15);
+            border-radius: 14px;
+            padding: 1.6rem;
+            transition: all 0.25s;
+        }
+        .card-dark:hover { border-color: var(--gold); background: rgba(255,255,255,0.08); }
+        .card-dark h4 { color: var(--white); margin-bottom: 0.4rem; }
+        .card-dark p { color: rgba(255,255,255,0.55); font-size: 0.88rem; }
+        .card-dark .card-ico { opacity: 0.9; }
+
+        /* ───── TABLE ───── */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+        }
+        .data-table th {
+            background: var(--navy);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.9rem 1.2rem;
+            text-align: left;
+        }
+        .data-table td {
+            padding: 0.85rem 1.2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            color: var(--text);
+        }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: rgba(0,51,102,0.03); }
+        .badge { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
+        .badge-green { background: #dcfce7; color: #166534; }
+        .badge-red { background: #fee2e2; color: #991b1b; }
+        .badge-yellow { background: #fef9c3; color: #854d0e; }
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+
+        /* ───── PERSONA CARDS ───── */
+        .persona-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.07);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+        .persona-header {
+            background: linear-gradient(135deg, var(--navy) 0%, #0a3d72 100%);
+            padding: 1.4rem 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .persona-avatar {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: rgba(201,168,92,0.2);
+            border: 2px solid rgba(201,168,92,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .persona-name { color: var(--white); font-weight: 700; font-size: 0.95rem; }
+        .persona-tag { color: var(--gold2); font-size: 0.72rem; font-weight: 600; letter-spacing: 1px; }
+        .persona-body { padding: 1.4rem 1.6rem; }
+        .persona-row { display: flex; gap: 0.6rem; margin-bottom: 0.6rem; align-items: flex-start; }
+        .persona-key { color: var(--slate); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; min-width: 72px; padding-top: 2px; }
+        .persona-val { color: var(--text); font-size: 0.88rem; }
+
+        /* ───── FUNIL ───── */
+        .funnel {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .funnel-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(201,168,92,0.15);
+            border-radius: 12px;
+            padding: 1.1rem 1.4rem;
+            position: relative;
+        }
+        .funnel-step:not(:last-child)::after {
+            content: '↓';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold3);
+            font-size: 1rem;
+            z-index: 1;
+        }
+        .funnel-num {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: var(--gold3);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .funnel-label { color: var(--white); font-weight: 600; font-size: 0.95rem; }
+        .funnel-desc { color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 0.15rem; }
+
+        /* ───── KPI TABLE ───── */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+        .kpi-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.4rem 1.4rem 1.2rem;
+            border: 1px solid rgba(0,0,0,0.07);
+            position: relative;
+            overflow: hidden;
+        }
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--navy), var(--gold3));
+        }
+        .kpi-metric { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.4rem; }
+        .kpi-baseline { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.3rem; }
+        .kpi-baseline strong { color: var(--text); }
+        .kpi-target { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--navy); line-height: 1; }
+        .kpi-period { color: var(--muted); font-size: 0.72rem; margin-top: 0.3rem; }
+
+        /* ───── TIMELINE ───── */
+        .timeline { position: relative; padding-left: 2rem; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px; top: 4px; bottom: 4px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--gold3), rgba(201,168,92,0.15));
+        }
+        .tl-item { position: relative; margin-bottom: 2.2rem; }
+        .tl-dot {
+            position: absolute;
+            left: -2rem;
+            top: 4px;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            background: var(--gold3);
+            border: 3px solid var(--cream);
+            box-shadow: 0 0 0 2px var(--gold3);
+        }
+        .tl-dot.done { background: #22c55e; box-shadow: 0 0 0 2px #22c55e; }
+        .tl-dot.pending { background: var(--white); border-color: rgba(0,0,0,0.2); box-shadow: none; }
+        .tl-phase { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gold3); margin-bottom: 0.3rem; }
+        .tl-title { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 0.5rem; }
+        .tl-list { list-style: none; }
+        .tl-list li { font-size: 0.88rem; color: var(--muted); padding: 0.2rem 0; display: flex; gap: 0.5rem; align-items: flex-start; }
+        .tl-list li::before { content: '✓'; color: #22c55e; flex-shrink: 0; font-size: 0.8rem; margin-top: 2px; }
+        .tl-list li.pending::before { content: '○'; color: var(--muted); }
+
+        /* ───── ACCESS TABLE ───── */
+        .access-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            background: var(--white);
+        }
+        .access-row:first-child { border-radius: 12px 12px 0 0; }
+        .access-row:last-child { border-radius: 0 0 12px 12px; border-bottom: none; }
+        .access-ico { font-size: 1.4rem; }
+        .access-name { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+        .access-note { font-size: 0.78rem; color: var(--muted); }
+
+        /* ───── CTA STRIP ───── */
+        .cta-strip {
+            background: linear-gradient(135deg, var(--navy3), var(--navy));
+            border-radius: 20px;
+            padding: clamp(2.5rem,5vw,3.5rem);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-strip::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 80% at 50% -10%, rgba(201,168,92,0.12), transparent 60%);
+        }
+        .cta-strip h2 { color: var(--white); margin-bottom: 0.7rem; position: relative; }
+        .cta-strip p { color: rgba(255,255,255,0.6); max-width: 520px; margin: 0 auto 2rem; position: relative; }
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2rem;
+            background: linear-gradient(135deg, var(--gold3), var(--gold));
+            color: var(--navy3);
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(201,168,92,0.35); }
+
+        /* ───── HEADER NAV ───── */
+        .site-nav {
+            background: var(--white);
+            border-bottom: 1px solid rgba(0,0,0,0.07);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+        .nav-brand { display: flex; align-items: center; gap: 0.7rem; }
+        .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold3); }
+        .nav-text { font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--navy); }
+        .nav-text span { color: var(--gold3); }
+        .nav-right { display: flex; align-items: center; gap: 0.5rem; }
+        .nav-link { font-size: 0.8rem; color: var(--muted); text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 6px; transition: all 0.2s; }
+        .nav-link:hover { background: var(--tag-bg); color: var(--navy); }
+        .nav-badge {
+            background: var(--navy);
+            color: var(--gold2);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        /* ───── SECTION DIVIDER ───── */
+        .divider { width: 48px; height: 3px; background: linear-gradient(90deg, var(--gold3), var(--gold2)); border-radius: 2px; margin-bottom: 2.5rem; }
+
+        /* ───── RISK ROW ───── */
+        .risk-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.1rem 1.4rem;
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+        }
+        .risk-row.warn { background: #fffbeb; border: 1px solid #fde68a; }
+        .risk-row.ok { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .risk-ico { font-size: 1.2rem; flex-shrink: 0; }
+        .risk-text strong { display: block; font-size: 0.88rem; color: var(--text); margin-bottom: 0.15rem; }
+        .risk-text span { font-size: 0.82rem; color: var(--muted); }
+
+        /* ───── FOOTER ───── */
+        .site-footer {
+            background: var(--navy3);
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+        .site-footer p { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+        .site-footer strong { color: var(--gold2); }
+
+        /* ───── SCROLL INDICATOR ───── */
+        @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+        .scroll-hint { animation: bounce 2s infinite; color: rgba(255,255,255,0.3); font-size: 0.75rem; margin-top: 3rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+    </style>
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<div class="top-bar">
+    <strong>Pulso Digital</strong> · Documento Confidencial · Super-Onboarding v2.0 · Junho 2026
+</div>
+
+<!-- ─── NAV ─── -->
+<nav class="site-nav">
+    <div class="nav-brand">
+        <div class="nav-dot"></div>
+        <div class="nav-text">Dr. Thiago <span>Cerqueira</span></div>
+    </div>
+    <div class="nav-right">
+        <a href="#negocio" class="nav-link">Negócio</a>
+        <a href="#icp" class="nav-link">Público</a>
+        <a href="#estrategia" class="nav-link">Estratégia</a>
+        <a href="#plano" class="nav-link">Plano</a>
+        <span class="nav-badge">Plano Essencial</span>
+    </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-inner">
+            <div>
+                <div class="hero-eyebrow">Super-Onboarding · Pulso v2</div>
+                <h1>Dr. Thiago Cerqueira<br><em>Ortopedia & Medicina Regenerativa</em></h1>
+                <div class="hero-meta">
+                    <span>16 anos de experiência</span>
+                    <span>Brasília</span>
+                    <span>Plano Essencial + Audiovisual</span>
+                </div>
+                <div class="hero-tags">
+                    <span class="hero-tag">Ortopedia e Traumatologia</span>
+                    <span class="hero-tag">Tratamento da Dor Interventiva</span>
+                    <span class="hero-tag">Medicina Regenerativa</span>
+                    <span class="hero-tag">Cirurgia Endoscópica da Coluna</span>
+                </div>
+                <div class="scroll-hint">
+                    <span>↓ Role para ver o briefing completo</span>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-title">Dados Chave</div>
+                <div class="hero-card-item">
+                    <div class="hero-card-label">Slug</div>
+                    <div class="hero-card-value">drthiago-cerqueira</div>
+                </div>
+                <div class="hero-card-item">
+                    <div class="hero-card-label">Email</div>
+                    <div class="hero-card-value">teste@gmail.com</div>
+                </div>
+                <div class="hero-card-item">
+                    <div class="hero-card-label">Receita Atual</div>
+                    <div class="hero-card-value gold">R$5k–9k/mês</div>
+                </div>
+                <div class="hero-card-item">
+                    <div class="hero-card-label">Meta 90 dias</div>
+                    <div class="hero-card-value green">+R$3–5k digital</div>
+                </div>
+                <div class="hero-card-item">
+                    <div class="hero-card-label">Status Clínica Nova</div>
+                    <div class="hero-card-value" style="color:#facc15">Aguarda ANVISA</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── STAT BAR ─── -->
+<div class="stat-bar">
+    <div class="container">
+        <div class="stat-row">
+            <div class="stat-item">
+                <div class="stat-num">16</div>
+                <div class="stat-lbl">Anos experiência</div>
+            </div>
+            <div class="stat-div"></div>
+            <div class="stat-item">
+                <div class="stat-num">4</div>
+                <div class="stat-lbl">Locais de atuação</div>
+            </div>
+            <div class="stat-div"></div>
+            <div class="stat-item">
+                <div class="stat-num">~95%</div>
+                <div class="stat-lbl">Taxa indicação procedimento</div>
+            </div>
+            <div class="stat-div"></div>
+            <div class="stat-item">
+                <div class="stat-num">0</div>
+                <div class="stat-lbl">Presença digital hoje</div>
+            </div>
+            <div class="stat-div"></div>
+            <div class="stat-item">
+                <div class="stat-num">20</div>
+                <div class="stat-lbl">Vídeos/mês (meta)</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ─── MODELO DE NEGÓCIO ─── -->
+<section class="section" id="negocio">
+    <div class="container">
+        <div class="sec-eyebrow">Modelo de Negócio Real</div>
+        <h2 class="sec-title">3 Verticais de Receita</h2>
+        <div class="divider"></div>
+
+        <div class="grid-3" style="margin-bottom:3rem;">
+            <div class="card">
+                <div class="card-ico">🏥</div>
+                <h4>Convênio Servidor Público</h4>
+                <p>GEAP, Fascal, CAPCESP, Codevasp. Alta conversão para procedimento cirúrgico. ROI 3–5× maior que consulta pura. Brasília = concentração de servidores federais.</p>
+            </div>
+            <div class="card">
+                <div class="card-ico">💎</div>
+                <h4>Particular (Quase 100% Procedimento)</h4>
+                <p>Paciente já chega querendo procedimento via Instagram ou indicação. Pacotes 2–3 meses, 6–8 sessões. Medicina regenerativa = segmento premium com margem máxima.</p>
+            </div>
+            <div class="card">
+                <div class="card-ico">🚨</div>
+                <h4>Captação Hospitalar</h4>
+                <p>Pronto-socorro Santa Marta + Hospital Brasília. Plantões quarta/quinta manhã — volume alto. Encaminhamento natural PS → consultório privado.</p>
+            </div>
+        </div>
+
+        <h3 style="color:var(--navy);margin-bottom:1.2rem;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.95rem;text-transform:uppercase;letter-spacing:1px;">Procedimentos e Equipamentos</h3>
+        <div style="overflow-x:auto;border-radius:12px;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Procedimento</th>
+                        <th>Local</th>
+                        <th>Frequência</th>
+                        <th>Ticket Est.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Infiltração ponto gatilho</td><td>Consultório</td><td>Semanal</td><td>—</td></tr>
+                    <tr><td>Terapia de ondas de choque</td><td>Consultório</td><td>Trimestral</td><td>R$350/sessão</td></tr>
+                    <tr><td>Magnetoterapia/superindutiva</td><td>Consultório</td><td>—</td><td>—</td></tr>
+                    <tr><td>Bloqueio de nervo</td><td>Centro Cirúrgico</td><td>Pontual</td><td>—</td></tr>
+                    <tr><td>Radiofrequência (ablação nervo)</td><td>Centro Cirúrgico</td><td>Pontual</td><td>—</td></tr>
+                    <tr><td>Cirurgia endoscópica da coluna</td><td>Centro Cirúrgico</td><td>Pontual</td><td>—</td></tr>
+                    <tr><td>PRP (plasma rico em plaquetas)</td><td>Consultório/CC</td><td>Protocolo</td><td>—</td></tr>
+                    <tr><td>Enxerto de gordura</td><td>Centro Cirúrgico</td><td>Pontual</td><td>—</td></tr>
+                    <tr><td>Células-tronco</td><td>Centro Cirúrgico</td><td>Pontual</td><td>R$2–5k</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top:2.5rem;">
+            <h3 style="color:var(--navy);margin-bottom:1.2rem;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.95rem;text-transform:uppercase;letter-spacing:1px;">Convênios — Mapa de Conversão</h3>
+            <div style="overflow-x:auto;border-radius:12px;">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Convênio</th><th>Status</th><th>Conversão</th><th>Nota</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>GEAP</td><td><span class="badge badge-green">✓ Ativo</span></td><td>Alta</td><td>Servidores federais Brasília — prioridade máxima</td></tr>
+                        <tr><td>Fascal</td><td><span class="badge badge-green">✓ Ativo</span></td><td>Alta</td><td>Servidores públicos</td></tr>
+                        <tr><td>CAPCESP</td><td><span class="badge badge-green">✓ Ativo</span></td><td>Alta</td><td>Servidores públicos</td></tr>
+                        <tr><td>Codevasp</td><td><span class="badge badge-green">✓ Ativo</span></td><td>Alta</td><td>—</td></tr>
+                        <tr><td>MH</td><td><span class="badge badge-green">✓ Ativo</span></td><td>Média</td><td>Único ativo para clínica nova</td></tr>
+                        <tr><td>ACFIS / CSI</td><td><span class="badge badge-blue">→ Planejado</span></td><td>—</td><td>Clínica Connect Tower</td></tr>
+                        <tr><td>Bradesco</td><td><span class="badge badge-yellow">⚠ Avaliar</span></td><td>Baixa</td><td>Baixa liberação cirúrgica</td></tr>
+                        <tr><td>Caixa Saúde</td><td><span class="badge badge-red">✗ Bloqueado</span></td><td>Zero</td><td>Perdeu liberdade de intervenções</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── INFRAESTRUTURA ─── -->
+<section class="section alt">
+    <div class="container">
+        <div class="sec-eyebrow">Infraestrutura</div>
+        <h2 class="sec-title">Locais de Atuação + Setup</h2>
+        <div class="divider"></div>
+
+        <div class="grid-2" style="margin-bottom:2.5rem;">
+            <div class="card">
+                <div class="card-ico">🗺️</div>
+                <h4>4 Pontos de Operação</h4>
+                <ul style="list-style:none;margin-top:0.7rem;">
+                    <li style="display:flex;gap:0.7rem;padding:0.5rem 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:0.88rem;color:var(--muted)"><span style="color:var(--navy);font-weight:700;min-width:160px">Santa Marta (Taguatinga)</span>PS — captação em massa</li>
+                    <li style="display:flex;gap:0.7rem;padding:0.5rem 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:0.88rem;color:var(--muted)"><span style="color:var(--navy);font-weight:700;min-width:160px">Hospital Brasília</span>PS + seguimento</li>
+                    <li style="display:flex;gap:0.7rem;padding:0.5rem 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:0.88rem;color:var(--muted)"><span style="color:var(--navy);font-weight:700;min-width:160px">Consultório PP</span>Procedimentos semanais</li>
+                    <li style="display:flex;gap:0.7rem;padding:0.5rem 0;font-size:0.88rem;color:var(--muted)"><span style="color:var(--gold3);font-weight:700;min-width:160px">Connect Tower (em breve)</span>Clínica própria — medicina regenerativa</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-ico">🎬</div>
+                <h4>Setup de Produção (Diferencial Único)</h4>
+                <ul style="list-style:none;margin-top:0.7rem;">
+                    <li style="display:flex;gap:0.7rem;padding:0.4rem 0;font-size:0.88rem;color:var(--muted)"><span style="color:#22c55e">✓</span>Estúdio profissional em casa</li>
+                    <li style="display:flex;gap:0.7rem;padding:0.4rem 0;font-size:0.88rem;color:var(--muted)"><span style="color:#22c55e">✓</span>Câmera + lentes profissionais</li>
+                    <li style="display:flex;gap:0.7rem;padding:0.4rem 0;font-size:0.88rem;color:var(--muted)"><span style="color:#22c55e">✓</span>Iluminação profissional</li>
+                    <li style="display:flex;gap:0.7rem;padding:0.4rem 0;font-size:0.88rem;color:var(--muted)"><span style="color:#22c55e">✓</span>Servidor IA doméstico (Google Coral NPU)</li>
+                    <li style="display:flex;gap:0.7rem;padding:0.4rem 0;font-size:0.88rem;color:var(--muted)"><span style="color:#22c55e">✓</span>iClinic (agenda + CRM) — já em uso</li>
+                    <li style="display:flex;gap:0.7rem;padding:0.4rem 0;font-size:0.88rem;color:var(--muted)"><span style="color:#22c55e">✓</span>WhatsApp Business — já em uso</li>
+                    <li style="display:flex;gap:0.7rem;padding:0.4rem 0;font-size:0.88rem;color:var(--gold3)"><span>✦</span>Edição: Pulso fornece (20 vídeos/mês)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="background:linear-gradient(135deg,rgba(0,51,102,0.04),rgba(201,168,92,0.06));border:1px solid var(--border);border-radius:16px;padding:1.8rem 2rem;">
+            <h4 style="color:var(--navy);margin-bottom:0.5rem;">💡 Case de Autoridade</h4>
+            <p style="color:var(--muted);font-size:0.9rem;line-height:1.7;">Dr. Thiago utilizou <strong style="color:var(--navy)">terapia de ondas de choque</strong> e <strong style="color:var(--navy)">magnetoterapia superindutiva</strong> no tratamento de <strong style="color:var(--navy)">Neymar Jr.</strong> — ambos procedimentos disponíveis no seu consultório. Prova social premium para uso em conteúdo.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ─── ICP E PERSONAS ─── -->
+<section class="section" id="icp">
+    <div class="container">
+        <div class="sec-eyebrow">Público-Alvo</div>
+        <h2 class="sec-title">ICP e Personas Mapeadas</h2>
+        <div class="divider"></div>
+
+        <div class="grid-2">
+            <div class="persona-card">
+                <div class="persona-header">
+                    <div class="persona-avatar">👩‍💼</div>
+                    <div>
+                        <div class="persona-name">Marina Silva</div>
+                        <div class="persona-tag">ATIVO EM CRISE · 35–50 anos</div>
+                    </div>
+                </div>
+                <div class="persona-body">
+                    <div class="persona-row"><span class="persona-key">Renda</span><span class="persona-val">R$12k/mês (analista sênior)</span></div>
+                    <div class="persona-row"><span class="persona-key">Dor</span><span class="persona-val">Cervical + ombro, 10 meses sem solução</span></div>
+                    <div class="persona-row"><span class="persona-key">Canal</span><span class="persona-val">Instagram, Google, indicação</span></div>
+                    <div class="persona-row"><span class="persona-key">Gatilho</span><span class="persona-val">"Nada funciona" → medicina regenerativa</span></div>
+                </div>
+            </div>
+
+            <div class="persona-card">
+                <div class="persona-header">
+                    <div class="persona-avatar">👴</div>
+                    <div>
+                        <div class="persona-name">Avó/Avô Funcional</div>
+                        <div class="persona-tag">QUALIDADE DE VIDA · 55–70 anos</div>
+                    </div>
+                </div>
+                <div class="persona-body">
+                    <div class="persona-row"><span class="persona-key">Objetivo</span><span class="persona-val">Pegar neto, viajar, reduzir medicação</span></div>
+                    <div class="persona-row"><span class="persona-key">Queixa</span><span class="persona-val">Artrose, hérnia, desgaste articular</span></div>
+                    <div class="persona-row"><span class="persona-key">Canal</span><span class="persona-val">WhatsApp, recomendação familiar</span></div>
+                    <div class="persona-row"><span class="persona-key">Disposição</span><span class="persona-val">Alta — investe em qualidade de vida</span></div>
+                </div>
+            </div>
+
+            <div class="persona-card">
+                <div class="persona-header">
+                    <div class="persona-avatar">🏃</div>
+                    <div>
+                        <div class="persona-name">Atleta em Recuperação</div>
+                        <div class="persona-tag">PERFORMANCE · 25–40 anos</div>
+                    </div>
+                </div>
+                <div class="persona-body">
+                    <div class="persona-row"><span class="persona-key">Objetivo</span><span class="persona-val">Voltar ao treino rápido e funcional</span></div>
+                    <div class="persona-row"><span class="persona-key">Lesão</span><span class="persona-val">Afastado por trauma esportivo</span></div>
+                    <div class="persona-row"><span class="persona-key">Canal</span><span class="persona-val">Reels, TikTok, indicação de treinador</span></div>
+                    <div class="persona-row"><span class="persona-key">Gatilho</span><span class="persona-val">Vê caso parecido no Instagram do Dr.</span></div>
+                </div>
+            </div>
+
+            <div class="persona-card">
+                <div class="persona-header">
+                    <div class="persona-avatar">🏛️</div>
+                    <div>
+                        <div class="persona-name">Servidor Público GEAP</div>
+                        <div class="persona-tag">ALTA CONVERSÃO · 40–60 anos</div>
+                    </div>
+                </div>
+                <div class="persona-body">
+                    <div class="persona-row"><span class="persona-key">Plano</span><span class="persona-val">GEAP, Fascal, Tribunais</span></div>
+                    <div class="persona-row"><span class="persona-key">Padrão</span><span class="persona-val">Consulta → infiltração → cirurgia</span></div>
+                    <div class="persona-row"><span class="persona-key">Rede</span><span class="persona-val">Forte indicação entre pares de trabalho</span></div>
+                    <div class="persona-row"><span class="persona-key">ROI</span><span class="persona-val">3–5× melhor que consulta pura</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── POSICIONAMENTO ─── -->
+<section class="section dark">
+    <div class="container">
+        <div class="sec-eyebrow">Posicionamento</div>
+        <h2 class="sec-title">Big Idea & Mensagem Central</h2>
+        <div class="divider" style="background:linear-gradient(90deg,var(--gold2),var(--gold));"></div>
+
+        <div style="background:rgba(201,168,92,0.08);border:1px solid rgba(201,168,92,0.2);border-radius:16px;padding:2rem 2.5rem;margin-bottom:3rem;text-align:center;">
+            <p style="color:var(--gold2);font-size:0.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:0.6rem;">Promessa Central</p>
+            <h2 style="color:var(--white);font-size:clamp(1.6rem,4vw,2.4rem);">"Você não quer só alívio.<br><em style="color:var(--gold2);">Você quer sua vida de volta.</em>"</h2>
+        </div>
+
+        <div class="grid-3">
+            <div class="card-dark">
+                <div class="card-ico">🎯</div>
+                <h4>Autoridade Técnica</h4>
+                <p>16 anos + procedimentos que funcionam. Tratou Neymar. Equipamentos de centros de excelência no próprio consultório.</p>
+            </div>
+            <div class="card-dark">
+                <div class="card-ico">🧬</div>
+                <h4>Inovação</h4>
+                <p>PRP, células-tronco, enxerto de gordura — quando outros oferecem só cirurgia aberta. Medicina regenerativa ainda rara em Brasília.</p>
+            </div>
+            <div class="card-dark">
+                <div class="card-ico">🤝</div>
+                <h4>Humanidade</h4>
+                <p>Explica com clareza, não julga, ouve antes de prescrever. Ultrassom na consulta — mostra o problema ao vivo.</p>
+            </div>
+        </div>
+
+        <div style="margin-top:2.5rem;overflow-x:auto;border-radius:12px;">
+            <table class="data-table" style="background:rgba(255,255,255,0.05);">
+                <thead>
+                    <tr>
+                        <th>Canal</th>
+                        <th>Mensagem</th>
+                        <th>Tom</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color:rgba(255,255,255,0.8)">Google Ads</td>
+                        <td style="color:rgba(255,255,255,0.6);font-size:0.85rem">"Ortopedista em Brasília — Especialista em Dor e Medicina Regenerativa"</td>
+                        <td><span class="badge badge-blue">Direto</span></td>
+                    </tr>
+                    <tr>
+                        <td style="color:rgba(255,255,255,0.8)">Instagram Reels</td>
+                        <td style="color:rgba(255,255,255,0.6);font-size:0.85rem">"Você não precisa operar — existem outras saídas"</td>
+                        <td><span class="badge badge-green">Educativo</span></td>
+                    </tr>
+                    <tr>
+                        <td style="color:rgba(255,255,255,0.8)">Landing Page</td>
+                        <td style="color:rgba(255,255,255,0.6);font-size:0.85rem">"Recupere sua qualidade de vida com medicina moderna"</td>
+                        <td><span class="badge badge-yellow">Aspiracional</span></td>
+                    </tr>
+                    <tr>
+                        <td style="color:rgba(255,255,255,0.8)">WhatsApp nurture</td>
+                        <td style="color:rgba(255,255,255,0.6);font-size:0.85rem">"Seu joelho inchando novamente? Vamos conversar"</td>
+                        <td><span class="badge badge-blue">Personalizado</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ─── FUNIL ─── -->
+<section class="section" id="estrategia">
+    <div class="container">
+        <div class="sec-eyebrow">Estratégia Digital</div>
+        <h2 class="sec-title">Funil Real de Aquisição</h2>
+        <div class="divider"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+            <div>
+                <h4 style="color:var(--navy);margin-bottom:1.4rem;font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;">4 Canais por Ordem de ROI</h4>
+                <div class="grid-1" style="display:flex;flex-direction:column;gap:0.8rem;">
+                    <div style="display:flex;align-items:center;gap:1rem;background:var(--white);border:1px solid rgba(0,0,0,0.07);border-radius:12px;padding:1rem 1.2rem;">
+                        <span style="font-size:1.4rem;">🏥</span>
+                        <div>
+                            <div style="font-weight:700;font-size:0.9rem;color:var(--navy)">1. Captação Hospitalar</div>
+                            <div style="font-size:0.8rem;color:var(--muted)">PS Santa Marta + Hospital Brasília — volume alto</div>
+                        </div>
+                        <span class="badge badge-green" style="margin-left:auto">ROI 1°</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:1rem;background:var(--white);border:1px solid rgba(0,0,0,0.07);border-radius:12px;padding:1rem 1.2rem;">
+                        <span style="font-size:1.4rem;">📱</span>
+                        <div>
+                            <div style="font-weight:700;font-size:0.9rem;color:var(--navy)">2. Instagram Orgânico</div>
+                            <div style="font-size:0.8rem;color:var(--muted)">Vídeos longos de procedimentos ao vivo, autoridade</div>
+                        </div>
+                        <span class="badge badge-blue" style="margin-left:auto">ROI 2°</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:1rem;background:var(--white);border:1px solid rgba(0,0,0,0.07);border-radius:12px;padding:1rem 1.2rem;">
+                        <span style="font-size:1.4rem;">🔍</span>
+                        <div>
+                            <div style="font-weight:700;font-size:0.9rem;color:var(--navy)">3. Google Ads</div>
+                            <div style="font-size:0.8rem;color:var(--muted)">R$2–3k/mês, search "ortopedia Brasília", "dor"</div>
+                        </div>
+                        <span class="badge badge-yellow" style="margin-left:auto">ROI 3°</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:1rem;background:var(--white);border:1px solid rgba(0,0,0,0.07);border-radius:12px;padding:1rem 1.2rem;">
+                        <span style="font-size:1.4rem;">🤝</span>
+                        <div>
+                            <div style="font-weight:700;font-size:0.9rem;color:var(--navy)">4. Referral GEAP/Profissionais</div>
+                            <div style="font-size:0.8rem;color:var(--muted)">Fisioterapeutas, educadores, servidores federais</div>
+                        </div>
+                        <span class="badge badge-blue" style="margin-left:auto">ROI 4°</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="color:var(--navy);margin-bottom:1.4rem;font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;">Jornada do Paciente</h4>
+                <div style="display:flex;flex-direction:column;gap:0">
+                    <div style="background:linear-gradient(135deg,var(--navy),#0a3d72);border-radius:12px 12px 0 0;padding:1rem 1.3rem;display:flex;align-items:center;gap:0.8rem;">
+                        <span style="background:var(--gold3);color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0">1</span>
+                        <div><div style="color:white;font-weight:600;font-size:0.88rem">TOFU — Awareness</div><div style="color:rgba(255,255,255,0.5);font-size:0.75rem">PS → consultório | Instagram | indicação</div></div>
+                    </div>
+                    <div style="background:rgba(0,51,102,0.06);border:1px solid rgba(0,0,0,0.06);border-top:none;padding:1rem 1.3rem;display:flex;align-items:center;gap:0.8rem;">
+                        <span style="background:var(--navy);color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0">2</span>
+                        <div><div style="color:var(--navy);font-weight:600;font-size:0.88rem">MOFU 1 — Captura</div><div style="color:var(--muted);font-size:0.75rem">iClinic: nome + convênio + queixa | SMS auto 24h</div></div>
+                    </div>
+                    <div style="background:rgba(0,51,102,0.06);border:1px solid rgba(0,0,0,0.06);border-top:none;padding:1rem 1.3rem;display:flex;align-items:center;gap:0.8rem;">
+                        <span style="background:var(--navy);color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0">3</span>
+                        <div><div style="color:var(--navy);font-weight:600;font-size:0.88rem">MOFU 2 — Consulta e Decisão</div><div style="color:var(--muted);font-size:0.75rem">Ultrassom ao vivo + proposta tratamento → ~95% indicam procedimento</div></div>
+                    </div>
+                    <div style="background:linear-gradient(135deg,rgba(201,168,92,0.12),rgba(201,168,92,0.06));border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:1rem 1.3rem;display:flex;align-items:center;gap:0.8rem;">
+                        <span style="background:var(--gold3);color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0">4</span>
+                        <div><div style="color:var(--navy);font-weight:600;font-size:0.88rem">BOFU — Execução e Recorrência</div><div style="color:var(--muted);font-size:0.75rem">6–8 sessões semanais | filma ao vivo → Instagram | 50% retornam</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── KPIs ─── -->
+<section class="section alt">
+    <div class="container">
+        <div class="sec-eyebrow">Métricas</div>
+        <h2 class="sec-title">Baseline × Metas 90 Dias</h2>
+        <div class="divider"></div>
+
+        <div class="kpi-grid" style="margin-bottom:2.5rem;">
+            <div class="kpi-card">
+                <div class="kpi-metric">Sessões/mês</div>
+                <div class="kpi-baseline">Baseline: <strong>0–50</strong></div>
+                <div class="kpi-target">3–4k</div>
+                <div class="kpi-period">meta 90 dias</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-metric">Leads/mês</div>
+                <div class="kpi-baseline">Baseline: <strong>10–15</strong></div>
+                <div class="kpi-target">180–250</div>
+                <div class="kpi-period">meta 90 dias</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-metric">Agendamentos</div>
+                <div class="kpi-baseline">Baseline: <strong>30–40</strong></div>
+                <div class="kpi-target">120–150</div>
+                <div class="kpi-period">meta 90 dias</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-metric">Google Reviews</div>
+                <div class="kpi-baseline">Baseline: <strong>0–5</strong></div>
+                <div class="kpi-target">25+</div>
+                <div class="kpi-period">4.8★ meta</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-metric">CPA (custo/lead)</div>
+                <div class="kpi-baseline">Baseline: <strong>N/A</strong></div>
+                <div class="kpi-target">R$12–18</div>
+                <div class="kpi-period">meta 90 dias</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-metric">Receita Digital</div>
+                <div class="kpi-baseline">Baseline: <strong>R$0</strong></div>
+                <div class="kpi-target">R$3–5k</div>
+                <div class="kpi-period">adicional/mês</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── PLANO DE AÇÃO ─── -->
+<section class="section" id="plano">
+    <div class="container">
+        <div class="sec-eyebrow">Plano de Ação</div>
+        <h2 class="sec-title">Etapas Concluídas + Próximos Passos</h2>
+        <div class="divider"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;">
+            <div>
+                <h4 style="color:var(--navy);margin-bottom:1.2rem;font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;">✅ Etapas Concluídas</h4>
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-dot done"></div>
+                        <div class="tl-phase">Issues DES-606 / 616 / 619</div>
+                        <div class="tl-title">Triagem, ICP, Posicionamento</div>
+                        <ul class="tl-list">
+                            <li>Documentação de onboarding</li>
+                            <li>ICP + 4 personas mapeadas</li>
+                            <li>Big Idea + mensagem central</li>
+                        </ul>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-dot done"></div>
+                        <div class="tl-phase">Issues DES-614 / 647</div>
+                        <div class="tl-title">Kickoff + Baseline de Métricas</div>
+                        <ul class="tl-list">
+                            <li>Transcrição onboarding (1h10, 2618 linhas)</li>
+                            <li>Dados reais coletados direto do Dr. Thiago</li>
+                            <li>KPIs com baseline real definidos</li>
+                        </ul>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-dot done"></div>
+                        <div class="tl-phase">Issues DES-602 / 648</div>
+                        <div class="tl-title">Funis + VSL + Conteúdo</div>
+                        <ul class="tl-list">
+                            <li>Arquitetura completa dos funis</li>
+                            <li>Roteiro VSL proof-of-concept</li>
+                            <li>Estratégia de tráfego pago</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="color:var(--navy);margin-bottom:1.2rem;font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;">⏳ Próximas Etapas</h4>
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-dot pending"></div>
+                        <div class="tl-phase">Setup Técnico</div>
+                        <div class="tl-title">GA4 + GTM + GMB + Landing Page</div>
+                        <ul class="tl-list">
+                            <li class="pending">GA4 + GTM com eventos críticos</li>
+                            <li class="pending">Google Meu Negócio verificado</li>
+                            <li class="pending">Landing page ao vivo (mobile-first)</li>
+                        </ul>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-dot pending"></div>
+                        <div class="tl-phase">CRM + Automações</div>
+                        <div class="tl-title">Brevo + Fluxos de Nurture</div>
+                        <ul class="tl-list">
+                            <li class="pending">Pipeline CRM configurado</li>
+                            <li class="pending">Sequência 5 emails (welcome → CTA)</li>
+                            <li class="pending">WhatsApp UTM tracking</li>
+                        </ul>
+                    </div>
+                    <div class="tl-item">
+                        <div class="tl-dot pending"></div>
+                        <div class="tl-phase">Mídia + Conteúdo</div>
+                        <div class="tl-title">Google Ads Piloto + Primeiros Reels</div>
+                        <ul class="tl-list">
+                            <li class="pending">Google Ads R$500–800/mês piloto</li>
+                            <li class="pending">5–10 primeiros Reels publicados</li>
+                            <li class="pending">Calendário editorial 20 vídeos/mês</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── RISCOS ─── -->
+<section class="section alt">
+    <div class="container">
+        <div class="sec-eyebrow">Gestão de Riscos</div>
+        <h2 class="sec-title">Riscos Monitorados + Diferenciais</h2>
+        <div class="divider"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+            <div>
+                <h4 style="margin-bottom:1rem;font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--navy)">⚠️ Riscos</h4>
+                <div class="risk-row warn">
+                    <span class="risk-ico">📱</span>
+                    <div class="risk-text"><strong>Zero presença digital hoje</strong><span>Milestone 1: GMB + Landing Page — resolve em 2 semanas</span></div>
+                </div>
+                <div class="risk-row warn">
+                    <span class="risk-ico">🏗️</span>
+                    <div class="risk-text"><strong>Clínica Connect Tower depende de ANVISA</strong><span>Não bloqueia digital, mas atrasa endereço definitivo</span></div>
+                </div>
+                <div class="risk-row warn">
+                    <span class="risk-ico">💳</span>
+                    <div class="risk-text"><strong>Convênios com restrições (Caixa bloqueado)</strong><span>Foco em GEAP/Fascal/particular para ROI</span></div>
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom:1rem;font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--navy)">✦ Diferenciais Únicos</h4>
+                <div class="risk-row ok">
+                    <span class="risk-ico">🎬</span>
+                    <div class="risk-text"><strong>Estúdio próprio profissional</strong><span>Câmera + lentes + iluminação = qualidade cinema sem custo de locação</span></div>
+                </div>
+                <div class="risk-row ok">
+                    <span class="risk-ico">🤖</span>
+                    <div class="risk-text"><strong>Perfil tecnólogo</strong><span>IA doméstica, servidor NPU, pragmático — implementação ágil</span></div>
+                </div>
+                <div class="risk-row ok">
+                    <span class="risk-ico">🏆</span>
+                    <div class="risk-text"><strong>Case Neymar</strong><span>Prova social premium — ondas de choque + magnetoterapia</span></div>
+                </div>
+                <div class="risk-row ok">
+                    <span class="risk-ico">🧬</span>
+                    <div class="risk-text"><strong>Medicina regenerativa em Brasília</strong><span>Nicho premium com poucos concorrentes digitais estruturados</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── ACESSOS ─── -->
+<section class="section">
+    <div class="container">
+        <div class="sec-eyebrow">Acessos &amp; Pendências</div>
+        <h2 class="sec-title">Checklist Técnico</h2>
+        <div class="divider"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+            <div style="border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.05);">
+                <div class="access-row" style="background:var(--navy);padding:0.8rem 1.2rem;">
+                    <span style="color:rgba(255,255,255,0.5);font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;grid-column:1/-1">Sistema</span>
+                </div>
+                <div class="access-row"><span class="access-ico">📊</span><div><div class="access-name">Google Ads</div><div class="access-note">A criar ou validar</div></div><span class="badge badge-yellow">Pendente</span></div>
+                <div class="access-row"><span class="access-ico">📘</span><div><div class="access-name">Meta Ads / Instagram</div><div class="access-note">Business account a configurar</div></div><span class="badge badge-yellow">Pendente</span></div>
+                <div class="access-row"><span class="access-ico">📈</span><div><div class="access-name">GA4 + GTM</div><div class="access-note">Implementação + eventos críticos</div></div><span class="badge badge-yellow">Pendente</span></div>
+                <div class="access-row"><span class="access-ico">📍</span><div><div class="access-name">Google Meu Negócio</div><div class="access-note">Criar + verificar + otimizar</div></div><span class="badge badge-yellow">Pendente</span></div>
+                <div class="access-row"><span class="access-ico">✉️</span><div><div class="access-name">Brevo (CRM/Email)</div><div class="access-note">Pipeline + automações</div></div><span class="badge badge-yellow">Pendente</span></div>
+                <div class="access-row"><span class="access-ico">💬</span><div><div class="access-name">WhatsApp Business</div><div class="access-note">Já em uso — integrar UTM</div></div><span class="badge badge-green">✓ Ativo</span></div>
+                <div class="access-row"><span class="access-ico">🏥</span><div><div class="access-name">iClinic</div><div class="access-note">Agenda + CRM — já em uso</div></div><span class="badge badge-green">✓ Ativo</span></div>
+            </div>
+
+            <div style="border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.05);">
+                <div class="access-row" style="background:var(--navy);padding:0.8rem 1.2rem;">
+                    <span style="color:rgba(255,255,255,0.5);font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;grid-column:1/-1">Informações a Coletar do Dr. Thiago</span>
+                </div>
+                <div class="access-row"><span class="access-ico">📋</span><div><div class="access-name">CRM + registro profissional</div><div class="access-note">Para compliance CFM em conteúdo</div></div><span class="badge badge-red">⏳ Falta</span></div>
+                <div class="access-row"><span class="access-ico">📍</span><div><div class="access-name">Endereço clínica Connect Tower</div><div class="access-note">Aguarda ANVISA</div></div><span class="badge badge-red">⏳ Falta</span></div>
+                <div class="access-row"><span class="access-ico">💰</span><div><div class="access-name">Tabela de procedimentos/preços</div><div class="access-note">Para landing page e ads</div></div><span class="badge badge-red">⏳ Falta</span></div>
+                <div class="access-row"><span class="access-ico">⏰</span><div><div class="access-name">Horários definitivos</div><div class="access-note">Dias e horários por local</div></div><span class="badge badge-red">⏳ Falta</span></div>
+                <div class="access-row"><span class="access-ico">🎨</span><div><div class="access-name">Referências visuais</div><div class="access-note">Conteúdo que admira/inspira</div></div><span class="badge badge-red">⏳ Falta</span></div>
+                <div class="access-row"><span class="access-ico">📷</span><div><div class="access-name">Foto profissional</div><div class="access-note">Para hero de landing page</div></div><span class="badge badge-red">⏳ Falta</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── EQUIPE ─── -->
+<section class="section alt">
+    <div class="container">
+        <div class="sec-eyebrow">Ownership</div>
+        <h2 class="sec-title">Equipe e Responsabilidades</h2>
+        <div class="divider"></div>
+
+        <div class="grid-4">
+            <div class="card">
+                <div class="card-ico">👑</div>
+                <h4>CEO / Coordenação</h4>
+                <p>Cascata de issues, qualidade e entrega geral</p>
+            </div>
+            <div class="card">
+                <div class="card-ico">📐</div>
+                <h4>CMO</h4>
+                <p>Estratégia, ICP, posicionamento e mensagens</p>
+            </div>
+            <div class="card">
+                <div class="card-ico">📈</div>
+                <h4>Growth Hacker</h4>
+                <p>Ads, funis, KPIs, tracking e CRM</p>
+            </div>
+            <div class="card">
+                <div class="card-ico">🎬</div>
+                <h4>Content Creator</h4>
+                <p>Roteiros, edição, calendário editorial</p>
+            </div>
+            <div class="card">
+                <div class="card-ico">💻</div>
+                <h4>Web Builder</h4>
+                <p>Landing page, GTM, setup técnico</p>
+            </div>
+            <div class="card">
+                <div class="card-ico">🎨</div>
+                <h4>Designer</h4>
+                <p>Identidade visual e templates de conteúdo</p>
+            </div>
+            <div class="card" style="border-color:var(--gold3);">
+                <div class="card-ico">🩺</div>
+                <h4>Dr. Thiago</h4>
+                <p>Gravação de vídeos, aprovações e dados clínicos</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="section">
+    <div class="container">
+        <div class="cta-strip">
+            <h2>Documento Master — Super-Onboarding v2.0</h2>
+            <p>Consolidado de DES-606, 616, 619, 614, 647, 602, 648 + transcrição onboarding (1h10 · 2618 linhas) · Junho 2026</p>
+            <a href="https://drive.google.com/drive/folders/1lyy-1okqds73AMYFzUU7nNP9JDN12hPK" target="_blank" class="btn-gold">
+                📁 Acessar Drive do Cliente
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="site-footer">
+    <div class="container">
+        <p><strong>Pulso Digital</strong> · Dr. Thiago Cerqueira · Super-Onboarding v2.0 · Junho 2026</p>
+        <p style="margin-top:0.3rem;">Documento confidencial — uso interno da equipe Pulso</p>
+    </div>
+</footer>
+
+</body>
+</html>
